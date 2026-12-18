@@ -1,5 +1,5 @@
 # comun.py
-# EnergyGuard - protectie comuna pentru turbina eoliana si invertor solar
+# EnergyGuard - protectie comuna (turbina eoliana, invertor solar)
 
 
 CONFIG = {
@@ -584,7 +584,7 @@ def verifica_invertor(kit):
       )
     else:
       reseteaza_alarma(kit, "curent_baterie")
-  else:
+  elif not programat(kit):
     alarma(
       kit,
       "senzor_pierdut",
@@ -605,7 +605,7 @@ def verifica_invertor(kit):
       )
     else:
       reseteaza_alarma(kit, "temperatura_baterie")
-  else:
+  elif not programat(kit):
     alarma(
       kit,
       "senzor_pierdut",
@@ -774,7 +774,3 @@ def verifica(kit):
     )
 
   sigur(kit, verifica_confirmare, "revenire")
-
-  kit.noteaza(
-    "EnergyGuard: verificare terminata pentru " + kit.dispozitiv
-  )
